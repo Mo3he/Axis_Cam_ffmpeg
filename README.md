@@ -11,6 +11,8 @@ This ACAP packages the scripts and files required to install the ffmpeg binaries
 on Axis cameras, so other ACAPs can call `ffmpeg`, `ffprobe`, and `qt-faststart`
 directly on the device.
 
+**[Visit the Homepage](https://mo3he.github.io/Axis_Cam_ffmpeg/)**
+
 > **Disclaimer:** Independent, community-developed ACAP package. Not an official
 > Axis product and not affiliated with, endorsed by, or supported by Axis
 > Communications AB or the FFmpeg project. Use at your own risk.
