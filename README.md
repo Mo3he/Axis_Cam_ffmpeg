@@ -39,8 +39,7 @@ path for JPEG snapshots and transcoding.
 
 ### Tested on
 
-Device tests of v9.0.3 (2026-11-30) on real cameras, by the
-[device-test harness](https://github.com/Mo3he/axis-acap-standards/blob/main/STANDARD.md):
+Device tests of v9.0.3 (2026-11-30) on real cameras:
 
 | Device | AXIS OS | Architecture | Result |
 |---|---|---|---|
