@@ -5,6 +5,10 @@ links to its full release notes on GitHub.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## Unreleased
+
+- Update libopus to 1.6.1 and x264 to its latest commit (0480cb05).
+
 ## 9.0.3 - 2026-11-28
 
 - Update to upstream 9.0.3.

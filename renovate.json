@@ -39,5 +39,16 @@
       "groupName": "Go indirect dependencies",
       "groupSlug": "go-indirect-dependencies"
     }
+  ],
+  "customManagers": [
+    {
+      "description": "Sources pinned in Dockerfiles with a '# renovate:' comment on the line above the ARG. Where a *_SHA256 sits next to the pin, update it by hand (the build's checksum check fails until then).",
+      "customType": "regex",
+      "managerFilePatterns": ["/(^|/)Dockerfile$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+)(?: registryUrl=(?<registryUrl>\\S+))? depName=(?<depName>\\S+)(?: versioning=(?<versioning>\\S+))?(?: extractVersion=(?<extractVersion>\\S+))?\\nARG \\w+_VERSION=(?<currentValue>\\S+)",
+        "# renovate: datasource=(?<datasource>git-refs) depName=(?<depName>\\S+) packageName=(?<packageName>\\S+) branch=(?<currentValue>\\S+)\\nARG \\w+_COMMIT=(?<currentDigest>[0-9a-f]{40})"
+      ]
+    }
   ]
 }

@@ -15,10 +15,12 @@ ARG FFMPEG_VERSION=9.0.3
 # Official sha256 of ffmpeg-${FFMPEG_VERSION}.tar.xz; the build fails if unset or mismatched.
 ARG FFMPEG_SHA256=ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da
 # Pin x264 to an exact commit for reproducible corresponding source.
-ARG X264_COMMIT=b35605ace3ddf7c1a5d67a2eb553f034aef41d55
+# renovate: datasource=git-refs depName=x264 packageName=https://code.videolan.org/videolan/x264.git branch=master
+ARG X264_COMMIT=0480cb05fa188d37ae87e8f4fd8f1aea3711f7ee
 # libopus (BSD): required by go2rtc for #audio=opus (WebRTC audio).
-ARG OPUS_VERSION=1.5.2
-ARG OPUS_SHA256=65c1d2f78b9f2fb20082c38cbe47c951ad5839345876e46941612ee87f9a7ce1
+# renovate: datasource=github-tags depName=xiph/opus extractVersion=^v(?<version>.+)$
+ARG OPUS_VERSION=1.6.1
+ARG OPUS_SHA256=6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1
 ARG FFARCH=arm
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
