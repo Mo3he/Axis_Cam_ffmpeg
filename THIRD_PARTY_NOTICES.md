@@ -24,13 +24,13 @@ are licensed under the GPL as described below.
 
 - **x264** (H.264 encoder) — <https://code.videolan.org/videolan/x264>
   - License: **GPL-2.0-or-later**
-  - Pinned commit: `b35605ace3ddf7c1a5d67a2eb553f034aef41d55`
+  - Pinned commit: `0480cb05fa188d37ae87e8f4fd8f1aea3711f7ee`
     (`X264_COMMIT` in the Dockerfiles)
 - **libopus** (Opus audio encoder/decoder) — <https://opus-codec.org/>
   - License: **BSD-3-Clause**
-  - Version: **1.5.2** (pinned; `OPUS_VERSION` in the Dockerfiles)
-  - Source: <https://downloads.xiph.org/releases/opus/opus-1.5.2.tar.gz>
-    (sha256 `65c1d2f78b9f2fb20082c38cbe47c951ad5839345876e46941612ee87f9a7ce1`,
+  - Version: **1.6.1** (pinned; `OPUS_VERSION` in the Dockerfiles)
+  - Source: <https://downloads.xiph.org/releases/opus/opus-1.6.1.tar.gz>
+    (sha256 `6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1`,
     verified at build time)
 
 ### Dynamically linked system libraries
