@@ -35,8 +35,21 @@ path for JPEG snapshots and transcoding.
 - **AXIS OS:** 12.10.68 through 13. This is the range the device itself
   reports under **Apps**, and it follows from building against ACAP Native
   SDK 12.10 (the binaries need glibc 2.38+).
-- **Verified on AXIS OS 13** (13.0.0, aarch64).
 - **Architectures:** `aarch64` and `armv7hf`.
+
+### Tested on
+
+Device tests of v9.0.3 (2026-11-30) on real cameras, by the
+[device-test harness](https://github.com/Mo3he/axis-acap-standards/blob/main/STANDARD.md):
+
+| Device | AXIS OS | Architecture | Result |
+|---|---|---|---|
+| AXIS P3288-LV Dome Camera | 12.11.77 | aarch64 | installs |
+| AXIS P7304 Video Encoder | 11.11.238 | armv7hf | installs |
+| AXIS D6310 Air Quality Sensor | 13.0.114 | aarch64 | installs |
+| AXIS M3098-LV Dome Camera | 13.0.114 | aarch64 | installs |
+
+The tests install the package and check its files; the binaries are run by the apps that use them, so these results do not cover running them.
 
 ## Installation
 
