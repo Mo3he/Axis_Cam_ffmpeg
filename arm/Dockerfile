@@ -113,4 +113,27 @@ RUN . /opt/axis/acapsdk/environment-setup* && \
     cp /build/ffmpeg-${FFMPEG_VERSION}/tools/qt-faststart /opt/app/lib/qt-faststart && \
     ${STRIP} /opt/app/lib/ffmpeg /opt/app/lib/ffprobe /opt/app/lib/qt-faststart || true
 WORKDIR /opt/app
+# The camera shows only the package's LICENSE. Say what the package contains
+# and where its source is, then the GPL (app/LICENSE) and libopus's license.
+RUN { printf '%s\n' \
+        "This package contains FFmpeg ${FFMPEG_VERSION} (lib/ffmpeg, lib/ffprobe, lib/qt-faststart)," \
+        "built from source with x264 (commit ${X264_COMMIT}) and libopus ${OPUS_VERSION}" \
+        "linked statically. Together they are licensed under the GNU GPL 3.0, below;" \
+        "libopus's own license (BSD) follows it." \
+        "" \
+        "Source:" \
+        "  https://ffmpeg.org/releases/ffmpeg-${FFMPEG_VERSION}.tar.xz" \
+        "  https://code.videolan.org/videolan/x264/-/tree/${X264_COMMIT}" \
+        "  https://downloads.xiph.org/releases/opus/opus-${OPUS_VERSION}.tar.gz" \
+        "  and the build steps: https://github.com/Mo3he/Axis_Cam_ffmpeg" \
+        "" \
+        "The package's own files (the start script) are by Weston Blieden, under the" \
+        "BSD 3-Clause license: https://github.com/Mo3he/Axis_Cam_ffmpeg/blob/main/LICENSE" \
+        "" \
+        "==== GNU General Public License 3.0 ====" \
+        ""; \
+      cat LICENSE; \
+      printf '\n\n==== libopus %s ====\n\n' "${OPUS_VERSION}"; \
+      cat "/build/opus-${OPUS_VERSION}/COPYING"; } > LICENSE.full && \
+    mv LICENSE.full LICENSE
 RUN . /opt/axis/acapsdk/environment-setup* && acap-build ./
