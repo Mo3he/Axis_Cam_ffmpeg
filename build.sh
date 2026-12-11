@@ -37,29 +37,29 @@ if [ -z "${RUNTIME:-}" ]; then
 		exit 1
 	fi
 fi
-echo "==> Using container runtime: ${RUNTIME}"
+echo "==> Using container runtime: $RUNTIME"
 
 # build_arch <arch>: build the subdir Dockerfile and extract the .eap to root.
 build_arch() {
 	ARCH=$1
 	DIR=$(arch_dir "$ARCH")
-	TAG="ffmpeg-acap-${DIR}-$$"
-	echo "==> Building ${ARCH} (${DIR}/Dockerfile)..."
-	"$RUNTIME" build -t "$TAG" "${REPO_ROOT}/${DIR}"
+	TAG="ffmpeg-acap-$DIR-$$"
+	echo "==> Building $ARCH ($DIR/Dockerfile)..."
+	"$RUNTIME" build -t "$TAG" "$REPO_ROOT/$DIR"
 
 	# Copy the packaged .eap out of the built image via a throwaway container.
 	CID=$("$RUNTIME" create "$TAG")
 	TMP=$(mktemp -d)
-	"$RUNTIME" cp "${CID}:/opt/app/." "$TMP/" >/dev/null 2>&1 ||
-		"$RUNTIME" cp "${CID}:/opt/app" "$TMP/"
-	find "$TMP" -name '*.eap' -exec cp {} "${REPO_ROOT}/" \;
+	"$RUNTIME" cp "$CID:/opt/app/." "$TMP/" >/dev/null 2>&1 ||
+		"$RUNTIME" cp "$CID:/opt/app" "$TMP/"
+	find "$TMP" -name '*.eap' -exec cp {} "$REPO_ROOT/" \;
 	rm -rf "$TMP"
 	"$RUNTIME" rm -f "$CID" >/dev/null 2>&1 || true
 	"$RUNTIME" rmi -f "$TAG" >/dev/null 2>&1 || true
 }
 
 echo '==> Cleaning old .eap files...'
-rm -f "${REPO_ROOT}"/*.eap
+rm -f "$REPO_ROOT"/*.eap
 
 if [ "$#" -eq 0 ]; then
 	set -- aarch64 armv7hf
@@ -69,4 +69,4 @@ for a in "$@"; do
 done
 
 echo '==> Done!'
-ls -lh "${REPO_ROOT}"/*.eap
+ls -lh "$REPO_ROOT"/*.eap
