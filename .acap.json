@@ -5,9 +5,9 @@
   "upstream": {
     "type": "github-tag",
     "repo": "FFmpeg/FFmpeg",
-    "tagPattern": "^n[0-9]+\\.[0-9]+\\.[0-9]+$",
+    "tagPattern": "^n[0-9]+\\.[0-9]+(\\.[0-9]+)?$",
     "strip": "n",
-    "note": "FFmpeg publishes no GitHub releases, only nX.Y.Z tags. Baseline holds the ACAP at 2.0.1 until upstream moves past 7.1.1.",
+    "note": "FFmpeg publishes stable nX.Y and nX.Y.Z tags, not GitHub releases. Two-component upstream versions use X.Y.0 for the ACAP version while pins retain X.Y.",
     "name": "FFmpeg",
     "changesUrl": "https://github.com/FFmpeg/FFmpeg/blob/n${UPSTREAM}/Changelog"
   },

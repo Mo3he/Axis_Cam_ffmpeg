@@ -120,6 +120,17 @@ docker build --tag <package name> aarch64
 docker cp $(docker create <package name>):/opt/app ./build
 ```
 
+### CI
+
+The scheduled Build workflow polls stable FFmpeg `nX.Y` and `nX.Y.Z` tags,
+excluding development tags, then builds both architectures and cuts an unsigned
+draft. Two-component upstream versions use `X.Y.0` in the ACAP manifest and
+release tag; source and checksum pins keep FFmpeg's original `X.Y` version.
+Run Build manually with an empty `version` to resolve upstream; `force` requests
+a rebuild. Signing and publishing remain manual.
+
+Run `python3 tests/version_test.py` to check detection and pin updates offline.
+
 ## Links
 
 - [FFmpeg](https://ffmpeg.org/)

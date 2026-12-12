@@ -119,6 +119,11 @@ version_gt() {
 
 CURRENT=$(current_version)
 UPSTREAM=$(upstream_version || true)
+# AXIS package versions need three components; upstream tarballs keep X.Y.
+UPSTREAM_ACAP=$UPSTREAM
+if [[ $UPSTREAM_ACAP =~ ^[0-9]+\.[0-9]+$ ]]; then
+	UPSTREAM_ACAP+=.0
+fi
 
 BUILD=false
 RELEASE=false
@@ -129,9 +134,9 @@ if [ -n "$INPUT_VERSION" ]; then
 	BUILD=true
 	RELEASE=true
 elif [ "$POLICY" = mirror ]; then
-	if [ -n "$UPSTREAM" ] && version_gt "$UPSTREAM" "${CURRENT%%-*}"; then
+	if [ -n "$UPSTREAM" ] && version_gt "$UPSTREAM_ACAP" "${CURRENT%%-*}"; then
 		# Upstream is ahead: adopt its version.
-		TARGET="$UPSTREAM"
+		TARGET="$UPSTREAM_ACAP"
 		BUILD=true
 		RELEASE=true
 	elif [ -n "$UPSTREAM" ] && [ -n "$(pinned_upstream)" ] && [ "$UPSTREAM" != "$(pinned_upstream)" ]; then
