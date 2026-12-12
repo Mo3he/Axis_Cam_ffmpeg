@@ -19,9 +19,9 @@ FROM $REPO/$SDK:$VERSION-$ARCH-ubuntu$UBUNTU_VERSION
 # lavfi pulls it in and the binary dies with "libdrm.so.2: cannot open shared object".
 #
 # Pins (override with --build-arg; keep in sync with THIRD_PARTY_NOTICES.md):
-ARG FFMPEG_VERSION=9.0.3
+ARG FFMPEG_VERSION=9.1
 # Official sha256 of ffmpeg-${FFMPEG_VERSION}.tar.xz; the build fails if unset or mismatched.
-ARG FFMPEG_SHA256=ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da
+ARG FFMPEG_SHA256=1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433
 # Pin x264 to an exact commit for reproducible corresponding source.
 # renovate: datasource=git-refs depName=x264 packageName=https://code.videolan.org/videolan/x264.git branch=master
 ARG X264_COMMIT=0480cb05fa188d37ae87e8f4fd8f1aea3711f7ee
