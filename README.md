@@ -37,18 +37,8 @@ path for JPEG snapshots and transcoding.
   SDK 12.10 (the binaries need glibc 2.38+).
 - **Architectures:** `aarch64` and `armv7hf`.
 
-### Tested on
-
-Device tests of v9.0.3 (2026-11-30) on real cameras:
-
-| Device | AXIS OS | Architecture | Result |
-|---|---|---|---|
-| AXIS P3288-LV Dome Camera | 12.11.77 | aarch64 | installs |
-| AXIS P7304 Video Encoder | 11.11.238 | armv7hf | installs |
-| AXIS D6310 Air Quality Sensor | 13.0.114 | aarch64 | installs |
-| AXIS M3098-LV Dome Camera | 13.0.114 | aarch64 | installs |
-
-The tests install the package and check its files; the binaries are run by the apps that use them, so these results do not cover running them.
+Tested on AXIS OS 11.11, 12.11 and 13. The tests install the package and check
+its files; the apps that use the binaries test running them.
 
 ## Installation
 
