@@ -22,7 +22,7 @@ directly on the device.
 ffmpeg is a complete, cross-platform solution to record, convert and stream
 audio and video.
 
-As of version 2.0.0 this ACAP no longer needs root. It only ships the static
+As of version 2.0.0 this ACAP no longer needs root. It only ships the
 `ffmpeg`/`ffprobe`/`qt-faststart` binaries (packaged world-executable,
 `runMode: never`), so it is compatible with AXIS OS 12.10.68 and later. Other
 ACAPs can call the binaries directly, e.g.
@@ -37,8 +37,9 @@ path for JPEG snapshots and transcoding.
   SDK 12.10 (the binaries need glibc 2.38+).
 - **Architectures:** `aarch64` and `armv7hf`.
 
-Tested on AXIS OS 11.11, 12.11 and 13. The tests install the package and check
-its files; the apps that use the binaries test running them.
+Tested on AXIS OS 11.11, 12.11 and 13. The device tests install the package
+and run its ffmpeg through a temporary go2rtc (snapshot, libx264 transcode,
+lavfi test pattern).
 
 ## Installation
 
