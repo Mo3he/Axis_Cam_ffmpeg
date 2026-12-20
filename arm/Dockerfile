@@ -96,6 +96,7 @@ RUN . /opt/axis/acapsdk/environment-setup* && \
         --enable-network \
         --enable-openssl \
         --disable-libdrm \
+        --disable-bzlib \
         --enable-static --disable-shared \
         --enable-small \
         --disable-debug --disable-doc \

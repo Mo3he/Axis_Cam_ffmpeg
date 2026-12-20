@@ -17,6 +17,8 @@ FROM $REPO/$SDK:$VERSION-$ARCH-ubuntu$UBUNTU_VERSION
 # --enable-indev=lavfi keeps `-f lavfi -i anullsrc` working; other devices stay off.
 # --disable-libdrm is REQUIRED: libdrm is in the SDK sysroot but not on the device;
 # lavfi pulls it in and the binary dies with "libdrm.so.2: cannot open shared object".
+# --disable-bzlib is REQUIRED for the same reason: AXIS OS 12.11.187 has no
+# libbz2.so.1, and without it ffmpeg exits with status 127 before it starts.
 #
 # Pins (override with --build-arg; keep in sync with THIRD_PARTY_NOTICES.md):
 ARG FFMPEG_VERSION=9.1
@@ -104,6 +106,7 @@ RUN . /opt/axis/acapsdk/environment-setup* && \
         --enable-network \
         --enable-openssl \
         --disable-libdrm \
+        --disable-bzlib \
         --enable-static --disable-shared \
         --enable-small \
         --disable-debug --disable-doc \
