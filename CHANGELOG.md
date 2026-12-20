@@ -5,8 +5,9 @@ links to its full release notes on GitHub.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
-## Unreleased
+## 9.1.0-1 - 2026-12-20
 
+- Changes to the app; still upstream 9.1.
 - Fix ffmpeg not starting on AXIS OS 12.11.187 ("libbz2.so.1: cannot open
   shared object file"): bzip2 support is no longer linked in.
 
